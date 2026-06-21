@@ -23,6 +23,7 @@ tasks:
     vars:
       DISPATCH_TABLE:
         map:
+          irssi:alpine: tmux:spawn:irssi
           jekyll-rst:alpine: tmux:spawn:twiddlebits-update
     cmd:
       if: '{{hasKey .DISPATCH_TABLE .TAG}}'

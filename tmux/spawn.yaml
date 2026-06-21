@@ -9,10 +9,30 @@ includes:
 # The `DESC` variable is assigned a value when this file is
 # included from `./Taskfile.yaml`.
 tasks:
-  btop:
+  irssi:
     desc: '{{.DESC}}'
     vars:
-      WINDOW: monitor
+      WINDOW: irssi
+    deps:
+      - task: tmux:kill-pane
+        vars:
+          WINDOW:
+            ref: .WINDOW
+          PANE: 0
+    cmds:
+      - task: tmux:new-pane
+        vars:
+          WINDOW:
+            ref: .WINDOW
+          WITH_WINDOW: new-window -t 100 {{.SHELL}} -c ':'
+          WITHOUT_WINDOW: new-window -d -n irssi podman run --init --interactive
+            --tty --detach-keys "" --rm --security-opt label=disable --tz local
+            --userns keep-id --volume "${HOME}/.irssi:${HOME}/.irssi"
+            --workdir "${HOME}" localhost/irssi:alpine
+      - tmux set-option -t irssi remain-on-exit on
+
+  btop:
+    desc: '{{.DESC}}'
     requires:
       vars: [DISTRO, RELEASE]
     vars:
