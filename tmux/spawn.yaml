@@ -12,6 +12,7 @@ tasks:
   irssi:
     desc: '{{.DESC}}'
     vars:
+      IMAGE: localhost/irssi:alpine
       WINDOW: irssi
     deps:
       - task: tmux:kill-pane
@@ -26,9 +27,9 @@ tasks:
             ref: .WINDOW
           WITH_WINDOW: new-window -t 100 {{.SHELL}} -c ':'
           WITHOUT_WINDOW: new-window -d -n irssi podman run --init --interactive
-            --tty --detach-keys "" --rm --security-opt label=disable --tz local
-            --userns keep-id --volume "${HOME}/.irssi:${HOME}/.irssi"
-            --workdir "${HOME}" localhost/irssi:alpine
+            --tty --detach-keys '' --rm --security-opt label=disable --tz local
+            --userns keep-id --volume '{{.HOME}}/.irssi:{{.HOME}}/.irssi'
+            --workdir '{{.HOME}}' {{.IMAGE}}
       - tmux set-option -t irssi remain-on-exit on
 
   btop:
@@ -69,9 +70,9 @@ tasks:
         WINDOW:
           ref: .WINDOW
         WITH_WINDOW: split-window -d -l 12 -t {{.WINDOW}}
-          {{.HOME}}/Projects/twiddlebits/run
+          {{.PROJECT_ROOT}}/twiddlebits/run
         WITHOUT_WINDOW: new-window -a -d -n {{.WINDOW}} -t irssi
-          {{.HOME}}/Projects/twiddlebits/run
+          {{.PROJECT_ROOT}}/twiddlebits/run
 
   twiddlebits-update:
     desc: 'Update and respawn twiddlebits'
@@ -83,5 +84,5 @@ tasks:
     cmds:
       - task: tmux:new-task-window
         vars:
-          CMD: '{{.HOME}}/Projects/twiddlebits/run bundle update'
+          CMD: '{{.PROJECT_ROOT}}/twiddlebits/run bundle update'
       - task: twiddlebits
