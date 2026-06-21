@@ -24,11 +24,11 @@ tasks:
     deps:
       - task: container:remove
         vars:
-          NAME: '{{.DISTRO}}-toolbox-{{replace "f" "" .RELEASE}}'
+          NAME: '{{.DISTRO}}-toolbox-{{.RELEASE | replace "f" ""}}'
     cmds:
       - toolbox create --distro {{.DISTRO}} --release {{.RELEASE}}
       - toolbox run --distro {{.DISTRO}} --release {{.RELEASE}}
-        sudo dnf --assumeyes install {{join " " .PACKAGES}}
+        sudo dnf --assumeyes install {{.PACKAGES | join " "}}
       - task: tmux:spawn:btop
         vars:
           DISTRO:
@@ -39,7 +39,7 @@ tasks:
   transmission:
     desc: '{{.DESC}}'
     vars:
-      NAME: '{{splitList ":" .TASK | last}}'
+      NAME: '{{.TASK | splitList ":" | last}}'
     deps:
       - task: container:remove
         vars:

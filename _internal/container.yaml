@@ -5,7 +5,7 @@ tasks:
   create:
     requires:
       vars: [IMAGE, OPTIONS]
-    cmd: podman container create {{join " " .OPTIONS}} {{.IMAGE}}
+    cmd: podman container create {{.OPTIONS | join " "}} {{.IMAGE}}
 
   remove:
     requires:

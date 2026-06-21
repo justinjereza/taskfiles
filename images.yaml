@@ -42,7 +42,7 @@ tasks:
           - qemu-x86_64:alpine
         vars:
           TAG: '{{.ITEM}}'
-          CONTEXT: '{{regexFind "^\\w+" .ITEM}}'
+          CONTEXT: '{{.ITEM | regexFind "^\\w+"}}'
       - task: image:build-jekyll
         for:
           - jekyll-rst:alpine

@@ -16,9 +16,9 @@ tasks:
       HAS_WINDOW:
         sh: tmux has-session -t :{{.WINDOW}} 2> /dev/null && echo true || echo false
     cmds:
-      - if: '{{eq .HAS_WINDOW "true"}}'
+      - if: '{{.HAS_WINDOW | eq "true"}}'
         cmd: tmux {{.WITH_WINDOW}}
-      - if: '{{eq .HAS_WINDOW "false"}}'
+      - if: '{{.HAS_WINDOW | eq "false"}}'
         cmd: tmux {{.WITHOUT_WINDOW}}
 
   new-task-window:

@@ -5,4 +5,4 @@ includes:
   create:
     taskfile: create.yaml
     vars:
-      DESC: Create {{splitList ":" .TASK | last}} container
+      DESC: Create {{.TASK | splitList ":" | last}} container

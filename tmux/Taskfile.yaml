@@ -5,4 +5,4 @@ includes:
   spawn:
     taskfile: spawn.yaml
     vars:
-      DESC: Spawn {{splitList ":" .TASK | last}} pane
+      DESC: Spawn {{.TASK | splitList ":" | last}} pane
