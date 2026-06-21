@@ -18,15 +18,25 @@ tasks:
   build:
     requires:
       vars: [CONTAINERFILE_ROOT, TAG]
-    cmd: podman build {{.PODMAN_BUILD_FLAGS}}
-      --file {{.CONTAINERFILE_ROOT}}/Containerfile.{{.TAG}}
-      --tag {{.TAG}} {{.CONTAINERFILE_ROOT}}
+    cmds:
+      - podman build {{.PODMAN_BUILD_FLAGS}}
+        --file {{.CONTAINERFILE_ROOT}}/Containerfile.{{.TAG}}
+        --tag {{.TAG}} {{.CONTAINERFILE_ROOT}}
+      - task: dispatch:image:build
+        vars:
+          TAG:
+            ref: .TAG
 
   build-dirs:
     requires:
       vars: [CONTAINERFILE_ROOT, CONTEXT, TAG]
-    cmd: podman build {{.PODMAN_BUILD_FLAGS}}
-      --tag {{.TAG}} {{.CONTAINERFILE_ROOT}}/{{.CONTEXT}}
+    cmds:
+      - podman build {{.PODMAN_BUILD_FLAGS}}
+        --tag {{.TAG}} {{.CONTAINERFILE_ROOT}}/{{.CONTEXT}}
+      - task: dispatch:image:build
+        vars:
+          TAG:
+            ref: .TAG
 
   build-jekyll:
     requires:

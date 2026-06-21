@@ -15,10 +15,3 @@ tasks:
     deps: [images:pull]
     cmds:
       - task: images:build
-      - task: create
-
-  create:
-    desc: Create containers
-    deps:
-      # - container:create:toolbx
-      - container:create:transmission

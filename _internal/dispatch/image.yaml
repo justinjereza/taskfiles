@@ -25,6 +25,7 @@ tasks:
         map:
           irssi:alpine: tmux:spawn:irssi
           jekyll-rst:alpine: tmux:spawn:twiddlebits-update
+          transmission:alpine: container:create:transmission
     cmd:
       if: '{{hasKey .DISPATCH_TABLE .TAG}}'
       task: '{{get .DISPATCH_TABLE .TAG}}'
