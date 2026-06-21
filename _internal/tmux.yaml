@@ -33,15 +33,3 @@ tasks:
     cmds:
       - tmux new-window -d -t {{.TASK_WINDOW}} {{.CMD}}
       - while tmux has-session -t :{{.TASK_WINDOW}} 2> /dev/null; do sleep 1; done
-
-  # spawn:
-  #   requires:
-  #     vars: [WITH_MONITOR, WITHOUT_MONITOR]
-  #   vars:
-  #     HAS_MONITOR:
-  #       sh: tmux has-session -t :monitor && echo true || echo false
-  #   cmds:
-  #     - if: '{{eq .HAS_MONITOR "true"}}'
-  #       cmd: '{{.WITH_MONITOR}}'
-  #     - if: '{{eq .HAS_MONITOR "false"}}'
-  #       cmd: '{{.WITHOUT_MONITOR}}'
