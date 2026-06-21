@@ -25,9 +25,11 @@ tasks:
     requires:
       vars: [CMD]
     vars:
-      INIT_WINDOW: 100
+      INIT_WINDOW: 101
       TASK_WINDOW:
-        sh: TASK_WINDOW={{.INIT_WINDOW}}; while tmux has-session -t :$TASK_WINDOW 2> /dev/null; do ((TASK_WINDOW++)); done; echo $TASK_WINDOW
+        sh: TASK_WINDOW={{.INIT_WINDOW}}; while tmux has-session
+          -t :$TASK_WINDOW 2> /dev/null; do ((TASK_WINDOW++)); done;
+          echo $TASK_WINDOW
     cmds:
       - tmux new-window -d -t {{.TASK_WINDOW}} {{.CMD}}
       - while tmux has-session -t :{{.TASK_WINDOW}} 2> /dev/null; do sleep 1; done
