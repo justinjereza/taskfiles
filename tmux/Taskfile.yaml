@@ -2,10 +2,6 @@
 version: '3'
 
 includes:
-  kill:
-    taskfile: kill.yaml
-    vars:
-      DESC: Kill {{splitList ":" .TASK | last}} pane
   spawn:
     taskfile: spawn.yaml
     vars:
