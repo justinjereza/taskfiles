@@ -15,6 +15,14 @@ tasks:
       WINDOW: monitor
     requires:
       vars: [DISTRO, RELEASE]
+    vars:
+      WINDOW: monitor
+    deps:
+      - task: tmux:kill-pane
+        vars:
+          WINDOW:
+            ref: .WINDOW
+          PANE: 0
     cmd:
       task: tmux:new-pane
       vars:
@@ -29,6 +37,12 @@ tasks:
     desc: '{{.DESC}}'
     vars:
       WINDOW: monitor
+    deps:
+      - task: tmux:kill-pane
+        vars:
+          WINDOW:
+            ref: .WINDOW
+          PANE: 1
     cmd:
       task: tmux:new-pane
       vars:
