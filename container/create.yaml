@@ -9,6 +9,8 @@ includes:
     taskfile: ../tmux/Taskfile.yaml
     internal: true
 
+# The `DESC` variable is assigned a value when this file is
+# included from `./Taskfile.yaml`.
 tasks:
   toolbx:
     desc: '{{.DESC}}'
