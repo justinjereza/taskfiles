@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: '3'
+
+includes:
+  kill:
+    taskfile: kill.yaml
+    vars:
+      DESC: Kill {{splitList ":" .TASK | last}} pane
+  spawn:
+    taskfile: spawn.yaml
+    vars:
+      DESC: Spawn {{splitList ":" .TASK | last}} pane

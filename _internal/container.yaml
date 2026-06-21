@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: '3'
+
+tasks:
+  create:
+    requires:
+      vars: [IMAGE, OPTIONS]
+    cmd: podman container create {{join " " .OPTIONS}} {{.IMAGE}}
+
+  remove:
+    requires:
+      vars: [NAME]
+    if: podman container exists {{.NAME}}
+    cmds:
+      - if: test "$(podman container inspect --format {{"{{.State.Running}}"}} {{.NAME}})" = "true"
+        cmd: podman container stop {{.NAME}}
+      - cmd: podman container rm {{.NAME}}

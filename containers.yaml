@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: '3'
+
+includes:
+  container:
+    taskfile: container/Taskfile.yaml
+    internal: true
+  images:
+    taskfile: images.yaml
+    internal: true
+
+tasks:
+  update:
+    desc: Update all images and containers
+    deps: [images:pull]
+    cmds:
+      - task: images:build
+      - task: create
+
+  create:
+    desc: Create containers
+    deps:
+      # - container:create:toolbx
+      - container:create:transmission

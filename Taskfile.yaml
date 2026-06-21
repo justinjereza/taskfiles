@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: '3'
+
+output: group
+
+vars:
+  # PODMAN_BUILD_FLAGS: --pull=newer
+  PROJECT_ROOT: '{{.HOME}}/Projects'
+  CONTAINERFILE_ROOT: '{{.PROJECT_ROOT}}/containers'
+
+includes:
+  container:  container/Taskfile.yaml
+  containers: containers.yaml
+  image: image.yaml
+  images:
+    taskfile: images.yaml
+    vars:
+      DESC: '{{.TASK | splitList ":" | last | title}} all images'
+  tmux: tmux/Taskfile.yaml
+
+tasks:
+  default: ': Explicitly specify a task to run.'

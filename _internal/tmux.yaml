@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: '3'
+
+tasks:
+  kill-pane:
+    requires:
+      vars: [WINDOW, PANE]
+    cmds:
+      - if: tmux has-session -t {{.WINDOW}}.{{.PANE}}
+        cmd: tmux kill-pane -t {{.WINDOW}}.{{.PANE}}
+
+  new-pane:
+    requires:
+      vars: [WINDOW, WITH_WINDOW, WITHOUT_WINDOW]
+    vars:
+      HAS_WINDOW:
+        sh: tmux has-session -t :{{.WINDOW}} 2> /dev/null && echo true || echo false
+    cmds:
+      - if: '{{eq .HAS_WINDOW "true"}}'
+        cmd: tmux {{.WITH_WINDOW}}
+      - if: '{{eq .HAS_WINDOW "false"}}'
+        cmd: tmux {{.WITHOUT_WINDOW}}
+
+  new-task-window:
+    requires:
+      vars: [CMD]
+    vars:
+      INIT_WINDOW: 100
+      TASK_WINDOW:
+        sh: TASK_WINDOW={{.INIT_WINDOW}}; while tmux has-session -t :$TASK_WINDOW 2> /dev/null; do ((TASK_WINDOW++)); done; echo $TASK_WINDOW
+    cmds:
+      - tmux new-window -d -t {{.TASK_WINDOW}} {{.CMD}}
+      - while tmux has-session -t :{{.TASK_WINDOW}} 2> /dev/null; do sleep 1; done
+
+  # spawn:
+  #   requires:
+  #     vars: [WITH_MONITOR, WITHOUT_MONITOR]
+  #   vars:
+  #     HAS_MONITOR:
+  #       sh: tmux has-session -t :monitor && echo true || echo false
+  #   cmds:
+  #     - if: '{{eq .HAS_MONITOR "true"}}'
+  #       cmd: '{{.WITH_MONITOR}}'
+  #     - if: '{{eq .HAS_MONITOR "false"}}'
+  #       cmd: '{{.WITHOUT_MONITOR}}'

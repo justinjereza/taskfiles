@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: '3'
+
+includes:
+  tmux:
+    taskfile: ../_internal/tmux.yaml
+    internal: true
+
+# The `DESC` variable is assigned a value when this file is
+# included from `./Taskfile.yaml`.
+tasks:
+  btop:
+    desc: '{{.DESC}}'
+    vars:
+      WINDOW: monitor
+    requires:
+      vars: [DISTRO, RELEASE]
+    cmd:
+      task: tmux:new-pane
+      vars:
+        WINDOW:
+          ref: .WINDOW
+        WITH_WINDOW: split-window -b -d -l 29 -t {{.WINDOW}}
+          toolbox run --distro {{.DISTRO}} --release {{.RELEASE}} btop
+        WITHOUT_WINDOW: new-window -a -d -n {{.WINDOW}} -t irssi
+          toolbox run --distro {{.DISTRO}} --release {{.RELEASE}} btop
+
+  twiddlebits:
+    desc: '{{.DESC}}'
+    vars:
+      WINDOW: monitor
+    cmd:
+      task: tmux:new-pane
+      vars:
+        WINDOW:
+          ref: .WINDOW
+        WITH_WINDOW: split-window -d -l 12 -t {{.WINDOW}}
+          {{.HOME}}/Projects/twiddlebits/run
+        WITHOUT_WINDOW: new-window -a -d -n {{.WINDOW}} -t irssi
+          {{.HOME}}/Projects/twiddlebits/run
+
+  twiddlebits-update:
+    desc: '{{.DESC}}'
+    deps:
+      - task: tmux:kill-pane
+        vars:
+          WINDOW: monitor
+          PANE: 1
+    cmds:
+      - task: tmux:new-task-window
+        vars:
+          CMD: '{{.HOME}}/Projects/twiddlebits/run bundle update'
+      - task: twiddlebits

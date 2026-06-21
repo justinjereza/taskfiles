@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: '3'
+
+includes:
+  image:
+    taskfile: _internal/image.yaml
+    internal: true
+
+# The `DESC` variable is assigned a value when this file is
+# included from `./Taskfile.yaml`.
+tasks:
+  pull:
+    desc: '{{.DESC}}'
+    vars:
+      EXCLUDE_REGEX: ^\(<none>\|localhost\)
+      IMAGES:
+        sh: podman images --format {{"{{.Repository}}:{{.Tag}}"}}
+          | grep --invert-match '{{.EXCLUDE_REGEX}}'
+    deps:
+      - task: image:pull
+        for: { var: IMAGES }
+        vars:
+          IMAGE: '{{.ITEM}}'
+
+  build:
+    desc: '{{.DESC}}'
+    deps:
+      - task: image:build
+        for:
+          - ansible:alpine
+          - cxx-toolchain:ubi10
+          - irssi:alpine
+          - qman:alpine
+          - speedtest:alpine
+          - ssh:alpine
+          - transmission:alpine
+        vars:
+          TAG: '{{.ITEM}}'
+      - task: image:build-dirs
+        for:
+          - rsyncd:alpine
+          - qemu-x86_64:alpine
+        vars:
+          TAG: '{{.ITEM}}'
+          CONTEXT: '{{regexFind "^\\w+" .ITEM}}'
+      - task: image:build-jekyll
+        for:
+          - jekyll-rst:alpine
+          - jekyll-rst-dev:alpine
+        vars:
+          TAG: '{{.ITEM}}'

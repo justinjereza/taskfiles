@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: '3'
+
+includes:
+  dispatch: dispatch/Taskfile.yaml
+
+tasks:
+  pull:
+    requires:
+      vars: [IMAGE]
+    cmds:
+      - podman pull {{.IMAGE}}
+      - task: dispatch:image:pull
+        vars:
+          IMAGE:
+            ref: .IMAGE
+
+  build:
+    requires:
+      vars: [CONTAINERFILE_ROOT, TAG]
+    cmd: podman build {{.PODMAN_BUILD_FLAGS}}
+      --file {{.CONTAINERFILE_ROOT}}/Containerfile.{{.TAG}}
+      --tag {{.TAG}} {{.CONTAINERFILE_ROOT}}
+
+  build-dirs:
+    requires:
+      vars: [CONTAINERFILE_ROOT, CONTEXT, TAG]
+    cmd: podman build {{.PODMAN_BUILD_FLAGS}}
+      --tag {{.TAG}} {{.CONTAINERFILE_ROOT}}/{{.CONTEXT}}
+
+  build-jekyll:
+    requires:
+      vars: [PROJECT_ROOT, TAG]
+    vars:
+      JEKYLL_ROOT: '{{.PROJECT_ROOT}}/jekyll-rst'
+    cmds:
+      - podman build {{.PODMAN_BUILD_FLAGS}}
+        {{if .TAG | contains "-dev"}}--build-arg VARIANT=dev{{end}}
+        --tag {{.TAG}} {{.JEKYLL_ROOT}}
+      - task: dispatch:image:build
+        vars:
+          TAG:
+            ref: .TAG

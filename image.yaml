@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: '3'
+
+includes:
+  image:
+    taskfile: _internal/image.yaml
+    internal: true
+
+tasks:
+  build-jekyll:
+    desc: Build Jekyll images
+    deps:
+      - image:build-jekyll

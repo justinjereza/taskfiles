@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: '3'
+
+includes:
+  container: ../../container/Taskfile.yaml
+  tmux: ../../tmux/Taskfile.yaml
+
+tasks:
+  pull:
+    requires:
+      vars: [IMAGE]
+    vars:
+      DISPATCH_TABLE:
+        map:
+          registry.fedoraproject.org/fedora-toolbox:44: container:create:toolbx
+    cmd:
+      if: '{{hasKey .DISPATCH_TABLE .IMAGE}}'
+      task: '{{get .DISPATCH_TABLE .IMAGE}}'
+
+  build:
+    requires:
+      vars: [TAG]
+    vars:
+      DISPATCH_TABLE:
+        map:
+          jekyll-rst:alpine: tmux:spawn:twiddlebits-update
+    cmd:
+      if: '{{hasKey .DISPATCH_TABLE .TAG}}'
+      task: '{{get .DISPATCH_TABLE .TAG}}'

@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: '3'
+
+includes:
+  container:
+    taskfile: ../_internal/container.yaml
+    internal: true
+  tmux:
+    taskfile: ../tmux/Taskfile.yaml
+    internal: true
+
+tasks:
+  toolbx:
+    desc: '{{.DESC}}'
+    vars:
+      DISTRO: fedora
+      RELEASE: f44
+      PACKAGES:
+        - btop
+        - vim-enhanced
+        - zsh
+    deps:
+      - task: container:remove
+        vars:
+          NAME: '{{.DISTRO}}-toolbox-{{replace "f" "" .RELEASE}}'
+    cmds:
+      - toolbox create --distro {{.DISTRO}} --release {{.RELEASE}}
+      - toolbox run --distro {{.DISTRO}} --release {{.RELEASE}}
+        sudo dnf --assumeyes install {{join " " .PACKAGES}}
+      - task: tmux:spawn:btop
+        vars:
+          DISTRO:
+            ref: .DISTRO
+          RELEASE:
+            ref: .RELEASE
+
+  transmission:
+    desc: '{{.DESC}}'
+    vars:
+      NAME: '{{splitList ":" .TASK | last}}'
+    deps:
+      - task: container:remove
+        vars:
+          NAME:
+            ref: .NAME
+    cmd:
+      task: container:create
+      vars:
+        IMAGE: 'localhost/{{.NAME}}:alpine'
+        OPTIONS:
+          - --name '{{.NAME}}'
+          - --publish 9091:9091/tcp
+          - --publish 51413:51413/tcp
+          - --security-opt label=disable
+          - --volume '{{.HOME}}/container-roots/transmission:/root'
