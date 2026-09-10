@@ -16,7 +16,7 @@ tasks:
     desc: '{{.DESC}}'
     vars:
       DISTRO: fedora
-      RELEASE: f44
+      RELEASE: 44
       PACKAGES:
         - btop
         - vim-enhanced
@@ -24,9 +24,9 @@ tasks:
     deps:
       - task: container:remove
         vars:
-          NAME: '{{.DISTRO}}-toolbox-{{.RELEASE | replace "f" ""}}'
+          NAME: '{{.DISTRO}}-toolbox-{{.RELEASE}}'
     cmds:
-      - toolbox create --distro {{.DISTRO}} --release {{.RELEASE}}
+      - toolbox --assumeyes create --distro {{.DISTRO}} --release {{.RELEASE}}
       - toolbox run --distro {{.DISTRO}} --release {{.RELEASE}}
         sudo dnf --assumeyes install {{.PACKAGES | join " "}}
       - task: tmux:spawn:btop
