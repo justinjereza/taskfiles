@@ -12,7 +12,7 @@ tasks:
     vars:
       DISPATCH_TABLE:
         map:
-          registry.fedoraproject.org/fedora-toolbox:44: container:create:toolbx
+          registry.fedoraproject.org/fedora-toolbox:45: container:create:toolbx
     cmd:
       if: '{{hasKey .DISPATCH_TABLE .IMAGE}}'
       task: '{{get .DISPATCH_TABLE .IMAGE}}'

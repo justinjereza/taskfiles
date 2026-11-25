@@ -16,7 +16,7 @@ tasks:
     desc: '{{.DESC}}'
     vars:
       DISTRO: fedora
-      RELEASE: 44
+      RELEASE: 45
       PACKAGES:
         - btop
         - vim-enhanced
